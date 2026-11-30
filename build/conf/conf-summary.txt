@@ -1,1 +1,0 @@
-meta-remapper build configuration (Raspberry Pi 4, distro "remapper").
