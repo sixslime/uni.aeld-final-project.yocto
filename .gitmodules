@@ -1,16 +1,16 @@
 [submodule "bitbake"]
-	path = bitbake
+	path = layers/bitbake
 	url = https://git.openembedded.org/bitbake
 	branch = 2.18
 [submodule "openembedded-core"]
-	path = openembedded-core
+	path = layers/openembedded-core
 	url = https://git.openembedded.org/openembedded-core
 	branch = wrynose
 [submodule "meta-yocto"]
-	path = meta-yocto
+	path = layers/meta-yocto
 	url = https://git.yoctoproject.org/meta-yocto
 	branch = wrynose
 [submodule "meta-raspberrypi"]
-	path = meta-raspberrypi
+	path = layers/meta-raspberrypi
 	url = https://git.yoctoproject.org/meta-raspberrypi
 	branch = wrynose
