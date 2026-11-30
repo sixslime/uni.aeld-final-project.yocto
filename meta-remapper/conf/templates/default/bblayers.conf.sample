@@ -1,0 +1,17 @@
+# Layer list. ##OEROOT## is replaced with the path to openembedded-core when
+# oe-init-build-env creates build/conf/bblayers.conf from this template.
+# Expected layout:  <workspace>/layers/{bitbake,openembedded-core,meta-yocto,
+#                                       meta-raspberrypi,meta-remapper}
+
+LCONF_VERSION = "7"
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+  ##OEROOT##/meta \
+  ##OEROOT##/../meta-yocto/meta-poky \
+  ##OEROOT##/../meta-raspberrypi \
+  ##OEROOT##/../meta-remapper \
+  "

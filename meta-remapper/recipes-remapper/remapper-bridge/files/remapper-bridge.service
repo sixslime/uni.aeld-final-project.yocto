@@ -1,0 +1,20 @@
+[Unit]
+Description=keyd -> USB HID gadget bridge
+# Hard dependency on the gadget: no /dev/hidg0, nothing to write to
+Requires=usb-gadget-keyboard.service
+After=usb-gadget-keyboard.service
+# Soft dependency on keyd. keyd is Type=simple, so "started" does not mean its
+# virtual keyboard exists yet: the bridge should wait/retry for
+# "keyd virtual keyboard" to appear (and re-grab it if keyd restarts).
+Wants=keyd.service
+After=keyd.service
+
+[Service]
+Type=simple
+ExecStart=@BINDIR@/remapper-bridge
+Restart=always
+RestartSec=1
+#Environment=RUST_LOG=debug
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=USB HID keyboard gadget (configfs, /dev/hidg0)
+Requires=sys-kernel-config.mount
+After=sys-kernel-config.mount systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@SBINDIR@/usb-gadget-keyboard start
+ExecStop=@SBINDIR@/usb-gadget-keyboard stop
+
+[Install]
+WantedBy=multi-user.target

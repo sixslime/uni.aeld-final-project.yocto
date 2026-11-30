@@ -1,0 +1,31 @@
+From 6436337e21613160e86a9fc733452aa0d6c48ea9 Mon Sep 17 00:00:00 2001
+From: meta-remapper <meta-remapper@localhost>
+Date: Sat, 28 Nov 2026 21:17:53 -0800
+Subject: [PATCH] Makefile: don't add /usr/local include and library paths
+
+Hard-coded -I/usr/local/include and -L/usr/local/lib point at the build
+host when cross-compiling. OpenEmbedded's cross compiler rejects these
+(--enable-poison-system-directories=error), and the sysroot already
+supplies the right search paths.
+
+Upstream-Status: Inappropriate [cross-compile specific]
+---
+ Makefile | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index dced80a..3790fdc 100644
+--- a/Makefile
++++ b/Makefile
+@@ -8,8 +8,6 @@ CONFIG_DIR?=/etc/keyd
+ SOCKET_PATH=/var/run/keyd.socket
+ 
+ CFLAGS:=-DVERSION=\"v$(VERSION)\ \($(COMMIT)\)\" \
+-	-I/usr/local/include \
+-	-L/usr/local/lib \
+ 	-Wall \
+ 	-Wextra \
+ 	-Wstrict-prototypes \
+-- 
+2.43.0
+
