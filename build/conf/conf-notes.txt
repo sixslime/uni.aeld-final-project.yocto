@@ -1,0 +1,13 @@
+
+### Shell environment set up for builds. ###
+
+Main target:
+    remapper-image                         SD card image (keyd + bridge + gadget)
+
+Useful commands:
+    bitbake -c update_crates remapper-bridge    regenerate Rust crate list after Cargo.lock changes
+    bitbake -c menuconfig virtual/kernel        browse kernel config
+    bitbake -c populate_sdk remapper-image      cross-compile SDK (C + Rust)
+    bitbake -e <recipe> | less                  show every variable a recipe sees
+
+Output: tmp/deploy/images/<machine>/remapper-image-<machine>.rootfs.wic.bz2
