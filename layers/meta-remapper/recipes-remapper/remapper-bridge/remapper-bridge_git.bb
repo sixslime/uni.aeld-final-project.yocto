@@ -1,19 +1,19 @@
 SUMMARY = "Forward keyd's virtual keyboard to the USB HID gadget"
 DESCRIPTION = "Grabs the 'keyd virtual keyboard' evdev device, converts Linux \
 keycodes to HID usage IDs and writes boot-protocol reports to /dev/hidg0."
-HOMEPAGE = "https://github.com/YOUR_GITHUB_USER/remapper-bridge"
+HOMEPAGE = "https://github.com/sixslime/uni.aeld-final-project.program"
 
 # FIXME: needs a LICENSE file committed in the bridge repo. Get the checksum
 # with `md5sum LICENSE`. (Or, for a private repo with no license file, use
 # LICENSE = "CLOSED" and delete LIC_FILES_CHKSUM.)
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=FIXME_run_md5sum_on_your_LICENSE"
+LICENSE = "Unlicense"
+LIC_FILES_CHKSUM = "file://UNLICENSE.md;md5=906b3f5f542bca77cd5dd18ede693457"
 
 # FIXME: point at your repo/branch. The repo must contain Cargo.toml AND a
 # committed Cargo.lock (the build runs cargo with --frozen, fully offline).
 # Private GitHub repo: use protocol=ssh and git://git@github.com/USER/REPO.git
 SRC_URI = " \
-    git://github.com/YOUR_GITHUB_USER/remapper-bridge.git;protocol=https;branch=main \
+    git://github.com/sixslime/uni.aeld-final-project.program.git;protocol=https;branch=main \
     file://remapper-bridge.service \
 "
 
@@ -21,7 +21,7 @@ SRC_URI = " \
 # just keeps parsing working until then. While iterating you can use
 # "${AUTOREV}" to always build the branch tip, but then remember to rerun
 # update_crates whenever Cargo.lock changes. See also EXTERNALSRC in local.conf.
-SRCREV = "0000000000000000000000000000000000000000"
+SRCREV = "${AUTOREV}"
 
 # "+git" makes BitBake append the git revision to the package version
 PV = "0.1.0+git"
@@ -52,13 +52,3 @@ SYSTEMD_SERVICE:${PN} = "remapper-bridge.service"
 
 # The service is useless without these, so pull them in automatically
 RDEPENDS:${PN} = "keyd usb-gadget-keyboard"
-
-# Until the FIXMEs above are filled in, skip this recipe with a clear message
-# instead of failing to parse (so `bitbake keyd` etc. still work meanwhile).
-# Delete this block once SRC_URI/SRCREV point at your repo.
-python () {
-    if d.getVar('EXTERNALSRC'):
-        return
-    if 'YOUR_GITHUB_USER' in d.getVar('SRC_URI') or d.getVar('SRCREV') == '0' * 40:
-        raise bb.parse.SkipRecipe("set SRC_URI and SRCREV in remapper-bridge_git.bb (or use EXTERNALSRC)")
-}
