@@ -17,7 +17,7 @@ IMAGE_INSTALL = " \
 # en_US only; no need to generate every locale
 IMAGE_LINGUAS = ""
 
-# DEV_CHECK
+# ~ I am intentionally leaving this in. - Ryan Taylor
 # --- Development conveniences: remove for a final/"production" image ---
 # SSH over the Pi's Ethernet (systemd-networkd does DHCP), root with no
 # password, and automatic root login on the serial console.
